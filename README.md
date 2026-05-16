@@ -1,6 +1,6 @@
-# Email Humanizer - LangChain Single Agent Project
+# Book Recommendation Agent - LangChain Single Agent Project
 
-A beginner-friendly project that teaches you how to build a **single agent** using **LangChain + OpenAI**. The agent takes a brief email idea and generates a natural, human-sounding email.
+A beginner-friendly project that teaches you how to build a **single agent** using **LangChain + OpenAI**. This agent collects a user's reading preferences, analyzes their taste, and returns a personalized reading profile plus five tailored book recommendations.
 
 ## What You'll Learn
 
@@ -13,22 +13,16 @@ A beginner-friendly project that teaches you how to build a **single agent** usi
 ## How It Works
 
 ```
-User's email idea
+User provides: favourite genres, 2-3 books they've enjoyed, and a desired mood
        |
        v
-  [Agent thinks: "I need to draft an email first"]
+  [Tool 1: analyze_reading_preferences] --> produces a concise reading profile and preference tags
        |
        v
-  [Tool: draft_email] --> creates a formal, structured email
+  [Tool 2: recommend_books] --> returns 5 personalized book recommendations (title, author, synopsis, why it suits the reader)
        |
        v
-  [Agent thinks: "Now I should humanize this draft"]
-       |
-       v
-  [Tool: humanize_email] --> rewrites it to sound natural and warm
-       |
-       v
-  Final humanized email returned to user
+  Final recommendations returned to user
 ```
 
 ## Prerequisites
@@ -85,68 +79,58 @@ OPENAI_API_KEY=sk-your-actual-key-here
 ## Run
 
 ```bash
-python email_humanizer.py
+python BookRecommendationAgent.py
 ```
 
-You'll see an interactive prompt:
+You'll see an interactive prompt that asks for:
 
-```
-============================================================
-  EMAIL HUMANIZER AGENT
-  Powered by LangChain + OpenAI
-============================================================
+- Your favourite genres (comma-separated)
+- 2–3 books you've enjoyed (comma-separated)
+- The mood or theme you want (e.g., "something uplifting")
 
-Describe the email you want to write, and the agent will
-create a natural, human-sounding email for you.
+The agent will:
+- Use `analyze_reading_preferences` to produce a short reading profile and tags
+- Use `recommend_books` to generate a numbered list of 5 personalized recommendations
 
 Type 'quit' to exit.
 
-Your email idea:
-```
-
-Type your email idea (e.g., `thank my team for finishing the project on time`) and the agent will generate a humanized email. You'll also see detailed logs showing the agent's reasoning and tool calls.
-
 ## Example
 
-**Input:**
+**Input (interactive prompts):**
 ```
-thank my team for finishing the project on time
+Genres: literary fiction, historical fiction
+Books you've enjoyed: The Night Watchman (Louise Erdrich), The Goldfinch (Donna Tartt)
+Mood: something moving and reflective
 ```
 
-**Output:**
+**Output (Tool 1 — reading profile):**
 ```
-Subject: Huge Thanks for Your Amazing Work on the Project!
+PROFILE: You prefer lyrical, character-driven literary fiction with rich historical detail and introspective themes. Pacing tends to be measured and immersive, favoring deep psychological development over fast plot twists. You gravitate toward morally complex protagonists and intergenerational casts who navigate memory, identity, and loss.
+TAGS: lyrical, character-driven, historical detail, slow-burn, introspective, intergenerational, complex protagonists
+```
 
-Hey Team,
+**Output (Tool 2 — recommendations):**
+```
+1. [Title] by [Author]
+     Synopsis: 15-20 word one-line synopsis.
+     Why it suits you: Personalized reason connecting book elements to the profile.
 
-I hope you're all doing well! I just wanted to take a minute to say a big
-thank you for all the hard work you put into getting the project done on time.
-Your dedication and teamwork really made a difference, and I can't tell you
-how much I appreciate it.
-
-Each of you brought something special to the table, and I'm so proud to be
-part of such a talented group. Let's keep this momentum going and continue
-to achieve great things together!
-
-Thanks again for everything!
-
-Best,
-[Your Name]
+2. ... (continue for 5 books)
 ```
 
 ## Project Structure
 
 ```
 .
-├── email_humanizer.py   # Main agent code (fully commented)
-├── requirements.txt     # Python dependencies
-├── .env.example         # API key template
-├── .gitignore           # Keeps secrets and venv out of git
-└── README.md            # This file
+├── BookRecommendationAgent.py   # Main agent code (analyze + recommend tools)
+├── requirements.txt             # Python dependencies
+├── .env.example                 # API key template
+├── .gitignore                   # Keeps secrets and venv out of git
+└── README.md                    # This file
 ```
 
 ## Tech Stack
 
 - [LangChain](https://python.langchain.com/) - Framework for building LLM applications
-- [OpenAI GPT-4o-mini](https://platform.openai.com/) - The LLM powering the agent
+- [OpenAI Chat models] - The LLM powering the agent via `ChatOpenAI` wrapper
 - [python-dotenv](https://pypi.org/project/python-dotenv/) - Environment variable management
